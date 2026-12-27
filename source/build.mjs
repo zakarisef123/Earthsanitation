@@ -15,13 +15,20 @@ const ico = {
   wa: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${WA}"/></svg>`,
   fl: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 12 6.6l4.3 4.5H4v1.8h12.3L12 17.4l1.2 1.3 6.6-6.7z"/></svg>',
 };
-const TAILLE = { camion: [1500, 1992], debouchage: [1500, 1992], cuve: [1500, 1992], epandage: [1500, 1992], terrassement: [1500, 1992], inspection: [1500, 1129] };
+const TAILLE = { camion: [1500, 1992], debouchage: [1500, 1992], cuve: [1500, 1992], epandage: [1500, 1992], terrassement: [1500, 1992], inspection: [1500, 1129], hydrocureur: [1500, 1705], conduite: [1500, 1992], nuit: [1500, 1992] };
 const img = (n, alt, { sizes = '(max-width:800px) 100vw, 50vw', pos = '50% 50%', tot = false } = {}) => { const [w, h] = TAILLE[n] || [1500, 1000]; return `<img src="assets/${n}-1500.webp" srcset="assets/${n}-800.webp 800w, assets/${n}-1500.webp 1500w" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" style="object-position:${pos}"${tot ? '' : ' loading="lazy"'}>`; };
 const video = (n, titre, boucle = true) => `<div class="v"><video src="assets/${n}.mp4" poster="assets/${n}.jpg" autoplay muted loop playsinline preload="${boucle ? 'auto' : 'metadata'}" aria-label="${titre}"></video><button class="pause" type="button" aria-label="Mettre la vidéo en pause"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>`;
 const appel = (c = '', t = E.tel) => `<a class="btn ${c}" href="${E.telHref}">${ico.tel}${t}</a>`;
 const wapp = (c = '', t = 'Envoyer des photos') => `<a class="btn ${c}" href="${E.wa}" target="_blank" rel="noopener">${ico.wa}${t}</a>`;
 const lien = (p, t, c = '') => `<a class="btn ${c}" href="${u(p)}">${t}</a>`;
-const film = (d) => `<div class="film">${video('intervention-' + d, 'Animation : un évier bouché, la caméra repère le bouchon, l’eau haute pression le détruit, l’eau s’écoule à nouveau', false)}<ol>${DEROULE.map(([t, p]) => `<li><button class="e" type="button"><i></i><b>${t}</b><span>${p}</span></button></li>`).join('')}</ol></div>`;
+// films explicatifs de 20 s : 4 etapes de 5 s
+const films = {
+  debouchage: ['intervention', 'Animation : un évier bouché, la caméra repère le bouchon, l’eau haute pression le détruit, l’eau s’écoule à nouveau', DEROULE],
+  vidange: ['fosse', 'Animation : la fosse septique est ouverte, les boues sont pompées, la cuve est nettoyée puis remise en eau', S.vidange.etapes],
+};
+films.curage = films.debouchage;
+const film = (d, slug = 'debouchage') => { const [n, titre, etapes] = films[slug]; return `<div class="film">${video(`${n}-${d}`, titre, false)}<ol>${etapes.map(([t, p]) => `<li><button class="e" type="button"><i></i><b>${t}</b><span>${p}</span></button></li>`).join('')}</ol></div>`; };
+const terrain = video('terrain', 'Interventions Earth Sanitation : camion, hydrocureuse, débouchage d’un siphon et de toilettes', false);
 const faq = (l) => l.map(([q, r]) => `<details class="q"><summary>${q}</summary><p>${r}</p></details>`).join('');
 const formulaire = `<form id="demande" data-wa="${E.wa}" data-mail="${E.mail}" action="#">
 <label>Nom<input id="f-nom" name="nom" autocomplete="name" required></label><label>Téléphone<input id="f-tel" name="tel" type="tel" autocomplete="tel" required></label>
@@ -30,11 +37,11 @@ const formulaire = `<form id="demande" data-wa="${E.wa}" data-mail="${E.mail}" a
 <div class="l btns"><a class="btn b1" id="wa" href="${E.wa}" target="_blank" rel="noopener">${ico.wa}Envoyer par WhatsApp</a><a class="btn b2" id="mel" href="mailto:${E.mail}">Envoyer par e-mail</a></div>
 <p class="l">Votre message s’ouvre prêt à partir. Vous pouvez y joindre des photos. <a href="${u('mentions-legales')}">Vos données</a> servent uniquement à vous répondre.</p></form>`;
 const villes = (n = 99) => VILLES.map(([d, c, v]) => `<div><h3>${d} <small>${c}</small></h3><ul class="villes">${v.slice(0, n).map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('');
-const k = { E, SERVICES, S, ENGAGEMENTS, DEROULE, SYMPTOMES, VILLES, APROPOS, u, ico, img, video, appel, wapp, lien, film, faq, formulaire, villes };
+const k = { E, SERVICES, S, ENGAGEMENTS, DEROULE, SYMPTOMES, VILLES, APROPOS, u, ico, img, video, appel, wapp, lien, films, film, terrain, faq, formulaire, villes };
 
 const nav = `<a href="${u('a-propos')}">L’entreprise</a><a href="${u('nos-agences')}">Nos agences</a><a href="${u('contact')}">Contact</a>`;
 const navS = SERVICES.map((s) => `<a href="${u(s.slug)}">${s.nom}</a>`).join('');
-const tete = `<a class="saut" href="#contenu">Aller au contenu</a><header class="tete"><div class="w"><a class="marque" href="${u('accueil')}"><img src="assets/logo.webp" alt="" width="223" height="240">${E.nom}</a><nav class="nav" aria-label="Navigation principale"><details><summary>Services</summary><div>${navS}</div></details>${nav}</nav>${appel('tel b1')}<details class="mob"><summary aria-label="Ouvrir le menu"><span></span></summary><div>${navS}${nav}</div></details></div></header>`;
+const tete = `<a class="saut" href="#contenu">Aller au contenu</a><header class="tete"><div class="w"><a class="marque" href="${u('accueil')}"><img src="assets/logo.webp" alt="" width="194" height="186">${E.nom}</a><nav class="nav" aria-label="Navigation principale"><details><summary>Services</summary><div>${navS}</div></details>${nav}</nav>${appel('tel b1')}<details class="mob"><summary aria-label="Ouvrir le menu"><span></span></summary><div>${navS}${nav}</div></details></div></header>`;
 const pied = `<footer class="pied"><div class="w"><div class="pg"><div><p class="pn">${E.nom}</p><p>Débouchage et assainissement dans l’Hérault, le Gard et l’Aude.</p><p><a href="${E.telHref}">${E.tel}</a><br><a href="mailto:${E.mail}">${E.mail}</a></p></div><nav aria-label="Services"><h3>Services</h3>${navS}</nav><nav aria-label="Entreprise"><h3>Entreprise</h3>${nav}<a href="${u('mentions-legales')}">Mentions légales</a></nav><nav aria-label="Réseaux sociaux"><h3>Suivre</h3><a href="${E.facebook}" target="_blank" rel="noopener">Facebook</a><a href="${E.instagram}" target="_blank" rel="noopener">Instagram</a></nav></div></div></footer><div class="barre"><a class="b1" href="${E.telHref}">${ico.tel}Appeler</a><a class="b2" href="${E.wa}" target="_blank" rel="noopener">${ico.wa}WhatsApp</a></div>`;
 
 // espaces insecables avant la ponctuation double
@@ -54,7 +61,6 @@ for (const d of DESIGNS) {
   const dir = join(sortie, d.dossier), as = join(dir, 'assets'); rmSync(dir, { recursive: true, force: true }); mkdirSync(as, { recursive: true });
   const css = `@font-face{font-family:"${d.police}";src:url(${apercu ? 'assets/' : ''}${d.fichier}) format("woff2");font-weight:100 900;${d.fichier.includes('wdth') ? 'font-stretch:62% 125%;' : ''}font-display:swap}\n` + base + d.css;
   copyFileSync(join(ici, 'fonts', d.fichier), join(as, d.fichier));
-  for (const v of ['entete', 'intervention']) for (const x of ['mp4', 'jpg']) copyFileSync(join(ici, 'videos', `${v}-${d.lettre}.${x}`), join(as, `${v}-${d.lettre}.${x}`));
   copyFileSync(join(ici, 'photos/logo.webp'), join(as, 'logo.webp'));
   const tetier = (t, desc, extra) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${t.replace(/ ([:;?!])/g, '\u00a0$1')}</title><meta name="description" content="${desc}"><meta name="viewport" content="width=device-width,initial-scale=1">${extra}</head>`;
   let tout = '';
@@ -69,5 +75,6 @@ for (const d of DESIGNS) {
     }
   }
   for (const f of new Set([...tout.matchAll(/assets\/([a-z]+-(?:800|1500)\.webp)/g)].map((m) => m[1]))) copyFileSync(join(ici, 'photos', f), join(as, f));
+  for (const f of new Set([...tout.matchAll(/assets\/([a-z]+(?:-[abc])?)\.mp4/g)].map((m) => m[1]))) for (const x of ['mp4', 'jpg']) copyFileSync(join(ici, 'videos', `${f}.${x}`), join(as, `${f}.${x}`));
   console.log(d.dossier, PAGES.length, 'pages');
 }

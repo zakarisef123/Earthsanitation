@@ -13,7 +13,7 @@ export const E = {
     { ville: 'Montpellier', rue: '148 rue Marius Carrieu', cp: '34080 Montpellier' },
     { ville: 'Nîmes', rue: '620 chemin des Hauts de Nîmes', cp: '30900 Nîmes' },
   ],
-  partenaires: ['Ortec Environnement', 'Habitat du Gard', 'Alliance Assainissement'],
+  partenaires: ['Ortec Environnement', 'Habitat du Gard', 'Alliance Environnement', '13 Habitat'],
 };
 
 // Les adresses de pages reprennent celles du site actuel, pour garder le référencement Google.
@@ -29,8 +29,8 @@ export const SERVICES = [
     faq: [['Intervenez-vous la nuit et le week-end ?', 'Oui, 24h/24 et 7j/7, jours fériés compris. Un tarif d’astreinte peut s’appliquer ; il vous est annoncé avant l’intervention.'], ['Combien coûte un débouchage ?', 'Le prix dépend de l’accès, du bouchon et de l’heure. Le devis est gratuit et sans engagement.'], ['Que faire en attendant ?', 'Coupez l’arrivée d’eau si possible et ne versez aucun produit chimique. Envoyez-nous des photos par WhatsApp.']],
   },
   {
-    slug: 'curage', nom: 'Curage', photo: 'hydrocureur', pos: '40% 50%', groupe: 'urgence',
-    alt: 'Technicien en tenue de sécurité devant un camion hydrocureur',
+    slug: 'curage', nom: 'Curage', photo: 'hydrocureur', pos: '50% 40%', groupe: 'urgence',
+    alt: 'Camion hydrocureur Earth Sanitation, tuyau déroulé au sol',
     titre: 'Curage de canalisations à haute pression',
     court: 'Un nettoyage complet à l’eau sous pression, pour que le bouchon ne revienne pas.',
     intro: 'L’eau sous haute pression décolle la graisse, le tartre et les débris sur toute la longueur du tuyau. Aucun produit chimique n’est utilisé.',
@@ -80,7 +80,7 @@ export const SERVICES = [
   },
   {
     slug: 'canalisation-sans-tranchee', nom: 'Sans tranchée', photo: 'conduite', pos: '50% 50%', groupe: 'installation',
-    alt: 'Eau circulant à l’intérieur d’une canalisation',
+    alt: 'Vue plongeante dans une canalisation enterrée',
     titre: 'Rénover une canalisation sans tranchée',
     court: 'Le tuyau est refait de l’intérieur : jardin, terrasse et route restent intacts.',
     intro: 'Quand creuser est trop coûteux ou impossible, nous réparons la conduite depuis ses extrémités. Le chantier est plus court et gêne moins les riverains.',
