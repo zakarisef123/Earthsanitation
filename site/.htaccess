@@ -1,0 +1,8 @@
+ErrorDocument 404 /404.html
+RedirectMatch 301 ^/monptellier/?$ /montpellier/
+RedirectMatch 301 ^/debouchage-canalisations/?$ /debouchage/
+RedirectMatch 301 ^/voirie-reseaux-divers/?$ /travaux-vrd/
+RedirectMatch 301 ^/vie-privee/?$ /mentions-legales/
+RedirectMatch 301 ^/privacy/?$ /mentions-legales/
+RedirectMatch 301 ^/page-avis/?$ /
+RedirectMatch 301 ^/actualite/?$ /

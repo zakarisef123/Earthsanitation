@@ -1,6 +1,13 @@
 # Earth Sanitation, refonte du site
 
-Trois propositions de design, chacune en site multi-pages complet (12 pages).
+**Version retenue : le design A.** Le site final, prêt à mettre en ligne, est dans `site/` (16 pages et une page d'erreur).
+Il se construit avec `node source/build.mjs --site`. Envoyer tout le contenu de `site/` à la racine de l'hébergement,
+fichiers `.htaccess` (Apache, OVH) et `_redirects` (Netlify) compris : ils redirigent les anciennes adresses.
+Avant la mise en ligne : ajouter le nom de l'hébergeur dans `LEGAL` (`source/contenu.mjs`), puis reconstruire.
+
+## Propositions de départ
+
+Trois propositions de design, chacune en site multi-pages complet (12 pages, 16 pour le A avec les villes).
 
 | Dossier | Idée |
 |---|---|

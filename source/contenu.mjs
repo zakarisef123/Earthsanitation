@@ -136,5 +136,46 @@ export const LEGAL = [
   ['Moyens de paiement', 'Carte bancaire, chèque, virement et espèces.'],
   ['Médiation', 'Conformément au Code de la consommation, un dispositif de médiation est proposé. Écrivez-nous pour connaître le nom du médiateur.'],
   ['Données personnelles', 'Les informations que vous nous envoyez servent uniquement à répondre à votre demande et à suivre l’intervention. Elles ne sont ni vendues ni cédées, et sont conservées 3 ans au plus après le dernier contact. Vous pouvez demander leur accès, leur correction ou leur suppression par e-mail.'],
+  ['Cookies', 'Ce site ne dépose aucun cookie et n’utilise aucun outil de suivi.'],
   ['Contenus', 'Les textes, images et logos de ce site appartiennent à Earth Sanitation ou à ses partenaires. Toute reproduction demande une autorisation écrite.'],
+];
+
+export const DOMAINE = 'https://www.earthsanitation.fr';
+
+// Pages de villes (déjà présentes sur le site actuel)
+export const PAGES_VILLES = [
+  {
+    slug: 'montpellier', nom: 'Montpellier', agence: 0, photo: 'debouchage', film: 'debouchage', services: ['debouchage', 'curage', 'diagnostic-canalisations'],
+    intro: 'Notre agence est rue Marius Carrieu. Un technicien arrive en 45 minutes en moyenne, de jour comme de nuit.',
+    titre: 'Un bouchon à Montpellier, par où commencer ?',
+    paras: ['Appelez ou envoyez vos photos par WhatsApp. Nous passons la caméra si la cause n’est pas visible, puis nous annonçons le prix avant de toucher à la canalisation.', 'Appartement, maison, commerce ou copropriété : le même camion transporte le furet électrique, la caméra et la haute pression.'],
+    autour: ['Castelnau-le-Lez', 'Lattes', 'Pérols', 'Grabels', 'Juvignac', 'Saint-Jean-de-Védas', 'Le Crès', 'Jacou', 'Clapiers', 'Vendargues'],
+  },
+  {
+    slug: 'nimes', nom: 'Nîmes', agence: 1, photo: 'camion', pos: '50% 84%', film: 'vidange', services: ['debouchage', 'vidange', 'curage'],
+    intro: 'Notre agence est chemin des Hauts de Nîmes. Débouchage, curage, et vidange de fosses septiques et de bacs à graisse, 24h/24.',
+    titre: 'Débouchage en ville, fosses septiques autour',
+    paras: ['Dans Nîmes, nous débouchons les toilettes, les éviers et les colonnes, puis nous contrôlons l’écoulement.', 'Pour une maison non raccordée à l’égout, une vidange régulière de la fosse évite les débordements et les mauvaises odeurs. Le bordereau de suivi des déchets vous est remis.'],
+    autour: ['Milhaud', 'Marguerittes', 'Bouillargues', 'Manduel', 'Calvisson', 'Vergèze', 'Saint-Gilles', 'Bellegarde'],
+  },
+  {
+    slug: 'sete', nom: 'Sète', photo: 'hydrocureur', film: 'debouchage', services: ['debouchage', 'diagnostic-canalisations', 'vidange'],
+    intro: 'WC, évier, douche, regard d’égout ou vide sanitaire : nous débouchons vos canalisations à Sète, 24h/24 et 7j/7.',
+    titre: 'Trouver la cause avant de déboucher',
+    paras: ['Une caméra ou un test de fumée nous montre où se trouve le problème. Nous choisissons ensuite le furet ou l’eau haute pression.', 'Nous assurons aussi l’entretien : curage des eaux usées, vidange de fosses, de bacs à graisse, de microstations et de pompes de relevage.'],
+    autour: ['Frontignan', 'Mèze', 'Marseillan', 'Gigean', 'Agde'],
+  },
+  {
+    slug: 'la-grande-motte', nom: 'La Grande-Motte', photo: 'inspection', film: 'debouchage', services: ['debouchage', 'curage', 'vidange'],
+    intro: 'Logements, commerces et collectivités : nous intervenons en urgence à La Grande-Motte, 24h/24 et 7j/7.',
+    titre: 'Déboucher, puis éviter que ça recommence',
+    paras: ['L’eau haute pression retire les dépôts les plus tenaces. Un curage nettoie ensuite toute la canalisation, pour limiter le risque de récidive.', 'La Grande-Motte se trouve entre nos deux agences, celle de Montpellier et celle de Nîmes.'],
+    autour: ['Mauguio', 'Pérols', 'Palavas-les-Flots', 'Le Grau-du-Roi', 'Aigues-Mortes', 'Lunel'],
+  },
+];
+
+// Anciennes adresses du site actuel
+export const REDIRECTIONS = [
+  ['monptellier', 'montpellier'], ['debouchage-canalisations', 'debouchage'], ['voirie-reseaux-divers', 'travaux-vrd'],
+  ['vie-privee', 'mentions-legales'], ['privacy', 'mentions-legales'], ['page-avis', 'accueil'], ['actualite', 'accueil'],
 ];
